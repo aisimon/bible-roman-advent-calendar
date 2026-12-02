@@ -107,7 +107,20 @@ def main():
         data[day]["zh"] = {"text": "".join(ls[1:-1]), "version": version, "ref": zref}
     out = [data[d] for d in sorted(data)]
     (ROOT / "text.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
-    print(f"{len(out)} days, {sum('icon' in d for d in out)} icons")
+    embed(out)
+    print(f"{len(out)} days, {sum('icon' in d for d in out)} icons; embedded into index.html")
+
+
+def embed(out):
+    """Write the verse data into index.html so the page needs no fetch."""
+    html_path = ROOT / "index.html"
+    html = html_path.read_text(encoding="utf-8")
+    payload = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    new, n = re.subn(r'(<script type="application/json" id="days-data">).*?(</script>)',
+                     lambda m: m.group(1) + payload + m.group(2), html, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit('index.html: <script id="days-data"> block not found')
+    html_path.write_text(new, encoding="utf-8")
 
 
 if __name__ == "__main__":

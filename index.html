@@ -484,8 +484,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
 
-scene.add(new THREE.HemisphereLight(0xfff6e0, 0xb8a27a, 1.6));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 10, 7); scene.add(sun);
+const hemi = new THREE.HemisphereLight(0xfff6e0, 0xb8a27a, 1.6); hemi.layers.enableAll(); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 10, 7); sun.layers.enableAll(); scene.add(sun);
 
 // 3-step toon ramp for a hand-drawn look
 const ramp = new THREE.DataTexture(new Uint8Array([110, 110, 110, 255, 190, 190, 190, 255, 255, 255, 255, 255]), 3, 1);
@@ -639,6 +639,16 @@ function makeBox(d) {
   return b;
 }
 for (let d = 1; d <= 24; d++) { const b = makeBox(d); boxes.push(b); grid.add(b.root); }
+const BOX_LAYER = 1;
+grid.traverse(o => o.layers.set(BOX_LAYER));
+
+/* dim layer drawn between the boxes and the effects on special days */
+const dimScene = new THREE.Scene(), dimCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const dimQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2),
+  new THREE.MeshBasicMaterial({ color: 0x0d0a06, transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
+dimScene.add(dimQuad);
+let dim = 0, dimTarget = 0, dimTimer;
+renderer.autoClear = false;
 
 /* falling sparkles (gold / red / green confetti-stars) */
 const SNOW_N = 260;
@@ -713,7 +723,7 @@ const SPECIAL = {
   6:  { fx: fxCandle, delay: 4200, emoji: '🕯️', en: 'Jesus is the Light!', zh: '耶穌是世上的光！' },
   12: { fx: fxHearts, delay: 4600, emoji: '💖', en: 'Jesus loves you so much!', zh: '耶穌好愛好愛你！' },
   18: { fx: fxStars,  delay: 4400, emoji: '📖', en: "Faith comes from hearing God's Word!", zh: '信道是從聽道來的！' },
-  24: { fx: fxTree,   delay: 7500, top: '80%', emoji: '⭐', en: 'Merry Christmas! Jesus is born!', zh: '聖誕快樂！耶穌降生了！' },
+  24: { fx: fxTree,   delay: 7500, top: '75%', emoji: '⭐', en: 'Merry Christmas! Jesus is born!', zh: '聖誕快樂！耶穌降生了！' },
 };
 const effects = []; // each is a function(dt, t) that returns false when finished
 let shadeTimer;
@@ -732,6 +742,8 @@ function runSpecial(b) {
   el.style.top = sp.top || '';
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), sp.delay);
+  dimTarget = 0.82; clearTimeout(dimTimer);
+  dimTimer = setTimeout(() => { dimTarget = 0; }, sp.delay + 400);
   fanfare();
 }
 function fanfare() {
@@ -987,6 +999,7 @@ addEventListener('resize', layout);
 
 /* ================= interaction ================= */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+ray.layers.enableAll();
 const hits = boxes.map(b => b.hit);
 let hovered = null;
 function pick(e) {
@@ -1143,7 +1156,12 @@ function tick() {
     if (k >= 1) { scene.remove(f.pts); f.pts.geometry.dispose(); f.pts.material.dispose(); fireworks.splice(i, 1); }
   }
 
-  renderer.render(scene, camera);
+  dim += (dimTarget - dim) * Math.min(1, dt * 4);
+  dimQuad.material.opacity = dim;
+  renderer.clear();
+  camera.layers.set(BOX_LAYER); renderer.render(scene, camera);
+  if (dim > 0.005) renderer.render(dimScene, dimCam);
+  camera.layers.set(0); renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
 function pop() {

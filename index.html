@@ -283,8 +283,21 @@ let lang = store.get('romans2026-lang') || ((navigator.language || '').startsWit
 let soundOn = store.get('romans2026-sound') !== 'off';
 
 /* ================= date logic ================= */
-// ?date=2026-12-10 lets you preview another day
-const param = new URLSearchParams(location.search).get('date');
+// URL options:
+//   ?date=2026-12-10  pretend today is that date
+//   ?debug=a          every box can be opened (with full celebration); nothing is saved
+//   ?reset=true       forget every saved "opened" box, so today's box can be opened again
+const QS = new URLSearchParams(location.search);
+if (QS.get('reset') === 'true') {
+  try {
+    Object.keys(localStorage).filter(k => k.startsWith('romans2026-opened-')).forEach(k => localStorage.removeItem(k));
+  } catch {}
+  // drop the flag from the address so a later reload doesn't reset again
+  QS.delete('reset');
+  try { history.replaceState(null, '', location.pathname + (QS.toString() ? '?' + QS : '') + location.hash); } catch {}
+}
+const param = QS.get('date');
+const DEBUG = QS.get('debug') === 'a';
 const now = param && /^\d{4}-\d{2}-\d{2}$/.test(param) ? new Date(param + 'T12:00:00') : new Date();
 const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 const START = new Date(2026, 11, 1);
@@ -717,13 +730,16 @@ canvas.addEventListener('pointerleave', () => { hovered = null; });
 canvas.addEventListener('click', e => {
   const b = pick(e);
   if (!b) return;
-  if (b.state === 'locked') {
+  if (b.state === 'locked' && !DEBUG) {
     b.shake = 1; toast(T[lang].wait(b.d)); return;
   }
-  if (b.state === 'today') {
-    b.state = 'open'; b.openTarget = 1; todayOpened = true;
-    store.set(OPEN_KEY, '1');
-    updateHint();
+  if (b.state === 'today' || b.state === 'locked') {
+    if (b.state === 'today') {
+      todayOpened = true;
+      if (!DEBUG) store.set(OPEN_KEY, '1');
+      updateHint();
+    }
+    b.state = 'open'; b.openTarget = 1;
     ensureAudio(); playMusic(); chime();
     celebrate(b);
     setTimeout(() => { b.treasure.visible = true; b.treasurePop = 0; }, 350);
@@ -757,7 +773,7 @@ function tick() {
       b.glow.material.opacity *= 0.95;
     }
     if (b.shake > 0) { rz += Math.sin(t * 45) * 0.12 * b.shake; b.shake = Math.max(0, b.shake - dt * 1.8); }
-    if (b === hovered && b.state !== 'locked') s = 1.07;
+    if (b === hovered && (b.state !== 'locked' || DEBUG)) s = 1.07;
     b.bob.position.y = y; b.bob.rotation.z = rz;
     b.root.scale.x += (s - b.root.scale.x) * 0.2; b.root.scale.z = b.root.scale.y = b.root.scale.x;
     if (b.treasure.visible) {
@@ -816,6 +832,7 @@ function pop() {
 }
 
 applyLang();
+if (DEBUG) { const tag = document.createElement('div'); tag.textContent = 'DEBUG: all boxes unlocked · not saved'; tag.style.cssText = 'position:fixed;left:12px;bottom:70px;z-index:4;background:#c8423b;color:#fff;font:14px system-ui;padding:4px 10px;border-radius:8px;border:2px solid #1d1a17'; document.body.appendChild(tag); }
 document.fonts.ready.then(() => {
   // redraw number tags once the sketch font has loaded
   boxes.forEach(b => {

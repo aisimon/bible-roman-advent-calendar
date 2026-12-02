@@ -189,7 +189,14 @@
   @media (max-width: 640px) {
     header { padding-top: 54px; }
     .scroll { padding: 4px 34px 8px; }
+    /* stack Chinese under English on phones */
+    .c-cols { grid-template-columns: 1fr; gap: 12px; }
+    .c-cols .divider { width: 45%; height: 0; justify-self: center; align-self: auto; border-left: 0; border-top: 2.5px dashed var(--ink); }
+    .c-cols .en { font-size: calc(var(--k) * 21px + 1px); }
+    .c-cols .zh { font-size: calc(var(--k) * 20px + 1px); }
+    .overlay.play .c-cols .divider { animation-name: growX; }
   }
+  @keyframes growX { from { transform: scaleX(0); } }
   @media (prefers-reduced-motion: reduce) {
     .rays, .love .heart { animation: none !important; }
   }
@@ -509,6 +516,7 @@ const GLOW = glowTexture();
 const boxes = [];
 const grid = new THREE.Group(); scene.add(grid);
 const BODY_H = 0.78;
+const LID_OPEN = { x: 0.66, y: 0.5, z: 0.12, rz: -1.3 };
 
 function makeBox(d) {
   const pal = PALETTE[(d * 5 + Math.floor((d - 1) / 6)) % PALETTE.length];
@@ -520,16 +528,31 @@ function makeBox(d) {
   if (state === 'locked') { bodyColor.lerp(LOCK_TINT, 0.55); ribColor.lerp(LOCK_TINT, 0.55); }
   const bodyMat = toon(bodyColor), ribMat = toon(ribColor);
 
-  const body = inked(new THREE.Mesh(new THREE.BoxGeometry(1, BODY_H, 1), bodyMat));
-  body.position.y = BODY_H / 2; bob.add(body);
-  // inside of box (dark) visible when opened
-  const inside = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.94), toon(0x3a2a1a));
-  inside.rotation.x = -Math.PI / 2; inside.position.y = BODY_H - 0.001; bob.add(inside);
+  // open-top box: 4 walls + floor, darker inside so an opened box reads as open
+  const W = 0.07, innerMat = toon(bodyColor.clone().multiplyScalar(0.62));
+  for (const [x, z, w, dpt] of [[0, 0.5 - W / 2, 1, W], [0, -0.5 + W / 2, 1, W], [0.5 - W / 2, 0, W, 1 - 2 * W], [-0.5 + W / 2, 0, W, 1 - 2 * W]]) {
+    const wall = inked(new THREE.Mesh(new THREE.BoxGeometry(w, BODY_H, dpt), bodyMat));
+    wall.position.set(x, BODY_H / 2, z); bob.add(wall);
+  }
+  // inner lining (slightly inset) in a darker shade
+  const lining = new THREE.Mesh(new THREE.BoxGeometry(1 - 2 * W - 0.02, BODY_H - 0.06, 1 - 2 * W - 0.02), innerMat);
+  lining.material = innerMat; lining.position.y = BODY_H / 2 - 0.03 + 0.001;
+  lining.material.side = THREE.BackSide; bob.add(lining);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1 - 2 * W, 1 - 2 * W), toon(0x3a2a1a));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = 0.06; bob.add(floor);
 
-  const rb1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, BODY_H + 0.01, 1.02), ribMat);
-  rb1.position.y = BODY_H / 2; bob.add(rb1);
-  const rb2 = new THREE.Mesh(new THREE.BoxGeometry(1.02, BODY_H + 0.01, 0.2), ribMat);
-  rb2.position.y = BODY_H / 2; bob.add(rb2);
+  // ribbon strips on the outside walls only (top stays open)
+  for (const [x, z, ry] of [[0, 0.505, 0], [0, -0.505, 0], [0.505, 0, Math.PI / 2], [-0.505, 0, Math.PI / 2]]) {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.2, BODY_H + 0.004, 0.012), ribMat);
+    strip.position.set(x, BODY_H / 2, z); strip.rotation.y = ry; bob.add(strip);
+  }
+  // tissue paper peeking out once opened
+  const tissue = new THREE.Group(); tissue.visible = false; bob.add(tissue);
+  const tissueMat = toon(0xfff4d6, { side: THREE.DoubleSide });
+  [[-0.22, 0.18, 0.5], [0.24, 0.2, -0.6], [0.05, -0.25, 2.2], [-0.25, -0.2, -2.4], [0.25, -0.1, 1.2]].forEach(([x, z, r]) => {
+    const c = inked(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.42, 4, 1, true), tissueMat), 30);
+    c.position.set(x, BODY_H - 0.05, z); c.rotation.set(Math.sin(r) * 0.35, r, Math.cos(r) * 0.35); tissue.add(c);
+  });
 
   // number tag on the front
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5),
@@ -537,22 +560,22 @@ function makeBox(d) {
   tag.position.set(0, BODY_H * 0.5, 0.516); bob.add(tag);
 
   // lid hinged on the back edge
-  const hinge = new THREE.Group(); hinge.position.set(0, BODY_H, -0.54); bob.add(hinge);
+  const hinge = new THREE.Group(); hinge.position.set(0, BODY_H, 0); bob.add(hinge);
   const lid = inked(new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.2, 1.08), bodyMat));
-  lid.position.set(0, 0.1, 0.54); hinge.add(lid);
+  lid.position.set(0, 0.1, 0); hinge.add(lid);
   const lr1 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.21, 1.1), ribMat); lr1.position.copy(lid.position); hinge.add(lr1);
   const lr2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.21, 0.2), ribMat); lr2.position.copy(lid.position); hinge.add(lr2);
   // bow
   const loopGeo = new THREE.TorusGeometry(0.16, 0.05, 10, 24);
   for (const s of [-1, 1]) {
     const loop = inked(new THREE.Mesh(loopGeo, ribMat), 45);
-    loop.position.set(s * 0.15, 0.3, 0.54); loop.rotation.set(0, s * 0.5, s * 0.5); loop.scale.set(1, 0.75, 1);
+    loop.position.set(s * 0.15, 0.3, 0); loop.rotation.set(0, s * 0.5, s * 0.5); loop.scale.set(1, 0.75, 1);
     hinge.add(loop);
   }
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), ribMat); knot.position.set(0, 0.24, 0.54); hinge.add(knot);
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), ribMat); knot.position.set(0, 0.24, 0); hinge.add(knot);
   // number on the lid top (front-left quadrant) so it reads from above
   const lidTag = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), tag.material);
-  lidTag.rotation.x = -Math.PI / 2; lidTag.position.set(-0.29, 0.212, 0.83); hinge.add(lidTag);
+  lidTag.rotation.x = -Math.PI / 2; lidTag.position.set(-0.29, 0.212, 0.29); hinge.add(lidTag);
 
   // treasure inside: heart (God's love) or cross (Jesus) alternating
   const treasure = inked(new THREE.Mesh(d % 2 ? heartGeo : crossGeo,
@@ -565,8 +588,8 @@ function makeBox(d) {
   const hit = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.3, 1.15), new THREE.MeshBasicMaterial({ visible: false }));
   hit.position.y = 0.6; hit.userData.day = d; root.add(hit);
 
-  const b = { d, root, bob, hinge, treasure, glow, hit, tag, state, open: 0, openTarget: 0, shake: 0, phase: Math.random() * 6 };
-  if (state === 'open') { b.open = b.openTarget = 1; treasure.visible = true; }
+  const b = { d, root, bob, hinge, treasure, tissue, glow, hit, tag, state, open: 0, openTarget: 0, shake: 0, phase: Math.random() * 6 };
+  if (state === 'open') { b.open = b.openTarget = 1; treasure.visible = true; tissue.visible = true; }
   if (state === 'today') glow.material.opacity = 0.9;
   return b;
 }
@@ -719,10 +742,12 @@ function tick() {
 
   for (const b of boxes) {
     if (b.open < b.openTarget) b.open = Math.min(b.openTarget, b.open + dt * 1.1);
-    { const k = ease(b.open), s2 = Math.max(0.0001, 1 - Math.pow(b.open, 3));
-      b.hinge.position.y = BODY_H + Math.sin(Math.min(b.open, 1) * Math.PI) * 1.1 + k * 0.3;
-      b.hinge.rotation.x = -k * 1.2; b.hinge.rotation.y = k * Math.PI * 1.5;
-      b.hinge.scale.setScalar(s2); b.hinge.visible = b.open < 0.995; }
+    { // lid pops up, flips, and lands leaning against the box's right side
+      const k = ease(b.open), arc = Math.sin(b.open * Math.PI) * 1.2;
+      b.hinge.position.set(LID_OPEN.x * k, BODY_H + (LID_OPEN.y - BODY_H) * k + arc, LID_OPEN.z * k);
+      b.hinge.rotation.set(0, Math.sin(b.open * Math.PI) * 0.8, LID_OPEN.rz * k);
+      b.hinge.scale.setScalar(1 - 0.12 * k);
+      if (b.open > 0.25 && !b.tissue.visible) b.tissue.visible = true; }
     let y = 0, rz = 0, s = 1;
     if (b.state === 'today') {
       y = Math.abs(Math.sin(t * 3 + b.phase)) * 0.18;
@@ -739,7 +764,7 @@ function tick() {
       if (b.treasurePop !== undefined && b.treasurePop < 1) b.treasurePop = Math.min(1, b.treasurePop + dt * 1.6);
       const pop = b.treasurePop === undefined ? 1 : b.treasurePop;
       const k = pop < 1 ? Math.sin(pop * Math.PI) * 0.6 : 0;
-      b.treasure.position.y = BODY_H * 0.55 + 0.35 * ease(Math.min(pop, 1)) + k + Math.sin(t * 2 + b.phase) * 0.05;
+      b.treasure.position.y = BODY_H * 0.62 + 0.3 * ease(Math.min(pop, 1)) + k + Math.sin(t * 2 + b.phase) * 0.05;
       b.treasure.rotation.y = t * 1.2 + b.phase;
     }
   }

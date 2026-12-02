@@ -1,0 +1,338 @@
+[
+  {
+    "day": 1,
+    "ref": "Romans 1:17a",
+    "en": {
+      "text": "For in the gospel the righteousness of God is revealed—a righteousness that is by faith from first to last.",
+      "version": "NIV"
+    },
+    "icon": "icons/day01.svg",
+    "zh": {
+      "text": "因為神的義正在這福音上顯明出來；這義是本於信，以致於信。",
+      "version": "和合本",
+      "ref": "羅馬書 1:17a"
+    }
+  },
+  {
+    "day": 2,
+    "ref": "Romans 1:20",
+    "en": {
+      "text": "For since the creation of the world God’s invisible qualities—his eternal power and divine nature—have been clearly seen, being understood from what has been made, so that people are without excuse.",
+      "version": "NIV"
+    },
+    "icon": "icons/day02.svg",
+    "zh": {
+      "text": "自從造天地以來，神的永能和神性是明明可知的，雖是眼不能見，但藉著所造之物就可以曉得，叫人無可推諉。",
+      "version": "和合本",
+      "ref": "羅馬書 1:20"
+    }
+  },
+  {
+    "day": 3,
+    "ref": "Romans 2:11",
+    "en": {
+      "text": "For God does not show favoritism.",
+      "version": "NIV"
+    },
+    "icon": "icons/day03.svg",
+    "zh": {
+      "text": "因為神不偏待人。",
+      "version": "和合本",
+      "ref": "羅馬書 2:11"
+    }
+  },
+  {
+    "day": 4,
+    "ref": "Romans 3:10",
+    "en": {
+      "text": "As it is written: “There is no one righteous, not even one.”",
+      "version": "NIV"
+    },
+    "icon": "icons/day04.svg",
+    "zh": {
+      "text": "就如經上所記：沒有義人，連一個也沒有。",
+      "version": "和合本",
+      "ref": "羅馬書 3:10"
+    }
+  },
+  {
+    "day": 5,
+    "ref": "Romans 3:24",
+    "en": {
+      "text": "And all are justified freely by his grace through the redemption that came by Christ Jesus.",
+      "version": "NIV"
+    },
+    "icon": "icons/day05.svg",
+    "zh": {
+      "text": "如今卻蒙神的恩典，因基督耶穌的救贖，就白白地稱義。",
+      "version": "和合本",
+      "ref": "羅馬書 3:24"
+    }
+  },
+  {
+    "day": 6,
+    "ref": "Romans 3:28",
+    "en": {
+      "text": "For we maintain that a person is justified by faith apart from the works of the law.",
+      "version": "NIV"
+    },
+    "icon": "icons/day06.svg",
+    "zh": {
+      "text": "所以我們看定了：人稱義是因著信，不在乎遵行律法。",
+      "version": "和合本",
+      "ref": "羅馬書 3:28"
+    }
+  },
+  {
+    "day": 7,
+    "ref": "Romans 4:20-21",
+    "en": {
+      "text": "Yet he did not waver through unbelief regarding the promise of God, but was strengthened in his faith and gave glory to God, being fully persuaded that God had power to do what he had promised.",
+      "version": "NIV"
+    },
+    "icon": "icons/day07.svg",
+    "zh": {
+      "text": "並且仰望神的應許，總沒有因不信心裡起疑惑，反倒因信心裡得堅固，將榮耀歸給神，且滿心相信神所應許的必能做成。",
+      "version": "和合本",
+      "ref": "羅馬書 4:20–21"
+    }
+  },
+  {
+    "day": 8,
+    "ref": "Romans 5:1",
+    "en": {
+      "text": "Therefore, since we have been justified through faith, we have peace with God through our Lord Jesus Christ.",
+      "version": "NIV"
+    },
+    "icon": "icons/day08.svg",
+    "zh": {
+      "text": "我們既因信稱義，就藉著我們的主耶穌基督得與神相和。",
+      "version": "和合本",
+      "ref": "羅馬書 5:1"
+    }
+  },
+  {
+    "day": 9,
+    "ref": "Romans 5:18",
+    "en": {
+      "text": "Consequently, just as one trespass resulted in condemnation for all people, so also one righteous act resulted in justification and life for all people.",
+      "version": "NIV"
+    },
+    "icon": "icons/day09.svg",
+    "zh": {
+      "text": "如此說來，因一次的過犯，眾人都被定罪；照樣，因一次的義行，眾人也就被稱義得生命了。",
+      "version": "和合本",
+      "ref": "羅馬書 5:18"
+    }
+  },
+  {
+    "day": 10,
+    "ref": "Romans 6:11",
+    "en": {
+      "text": "In the same way, count yourselves dead to sin but alive to God in Christ Jesus.",
+      "version": "NIV"
+    },
+    "icon": "icons/day10.svg",
+    "zh": {
+      "text": "這樣，你們向罪也當看自己是死的；向神在基督耶穌裡，卻當看自己是活的。",
+      "version": "和合本",
+      "ref": "羅馬書 6:11"
+    }
+  },
+  {
+    "day": 11,
+    "ref": "Romans 6:23",
+    "en": {
+      "text": "For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.",
+      "version": "NIV"
+    },
+    "icon": "icons/day11.svg",
+    "zh": {
+      "text": "因為罪的工價乃是死；惟有神的恩賜，在我們的主基督耶穌裡，乃是永生。",
+      "version": "和合本",
+      "ref": "羅馬書 6:23"
+    }
+  },
+  {
+    "day": 12,
+    "ref": "Romans 7:25a",
+    "en": {
+      "text": "Thanks be to God, who delivers me through Jesus Christ our Lord!",
+      "version": "NIV"
+    },
+    "icon": "icons/day12.svg",
+    "zh": {
+      "text": "感謝神，靠著我們的主耶穌基督就能脫離了。",
+      "version": "和合本",
+      "ref": "羅馬書 7:25a"
+    }
+  },
+  {
+    "day": 13,
+    "ref": "Romans 8:1",
+    "en": {
+      "text": "Therefore, there is now no condemnation for those who are in Christ Jesus.",
+      "version": "NIV"
+    },
+    "icon": "icons/day13.svg",
+    "zh": {
+      "text": "如今，那些在基督耶穌裡的就不定罪了。",
+      "version": "和合本",
+      "ref": "羅馬書 8:1"
+    }
+  },
+  {
+    "day": 14,
+    "ref": "Romans 8:18",
+    "en": {
+      "text": "I consider that our present sufferings are not worth comparing with the glory that will be revealed in us.",
+      "version": "NIV"
+    },
+    "icon": "icons/day14.svg",
+    "zh": {
+      "text": "我想，現在的苦楚若比起將來要顯於我們的榮耀，就不足介意了。",
+      "version": "和合本",
+      "ref": "羅馬書 8:18"
+    }
+  },
+  {
+    "day": 15,
+    "ref": "Romans 8:32",
+    "en": {
+      "text": "He who did not spare his own Son, but gave him up for us all—how will he not also, along with him, graciously give us all things?",
+      "version": "NIV"
+    },
+    "icon": "icons/day15.svg",
+    "zh": {
+      "text": "神既不愛惜自己的兒子，為我們眾人捨了，豈不也把萬物和他一同白白地賜給我們嗎？",
+      "version": "和合本",
+      "ref": "羅馬書 8:32"
+    }
+  },
+  {
+    "day": 16,
+    "ref": "Romans 9:18a",
+    "en": {
+      "text": "Therefore God has mercy on whom he wants to have mercy.",
+      "version": "NIV"
+    },
+    "icon": "icons/day16.svg",
+    "zh": {
+      "text": "如此看來，神要憐憫誰就憐憫誰。",
+      "version": "和合本",
+      "ref": "羅馬書 9:18a"
+    }
+  },
+  {
+    "day": 17,
+    "ref": "Romans 10:9",
+    "en": {
+      "text": "If you declare with your mouth, ‘Jesus is Lord,’ and believe in your heart that God raised him from the dead, you will be saved.",
+      "version": "NIV"
+    },
+    "icon": "icons/day17.svg",
+    "zh": {
+      "text": "你若口裡認耶穌為主，心裡信神叫他從死裡復活，就必得救。",
+      "version": "和合本",
+      "ref": "羅馬書 10:9"
+    }
+  },
+  {
+    "day": 18,
+    "ref": "Romans 10:17",
+    "en": {
+      "text": "Consequently, faith comes from hearing the message, and the message is heard through the word about Christ.",
+      "version": "NIV"
+    },
+    "icon": "icons/day18.svg",
+    "zh": {
+      "text": "可見信道是從聽道來的，聽道是從基督的話來的。",
+      "version": "和合本",
+      "ref": "羅馬書 10:17"
+    }
+  },
+  {
+    "day": 19,
+    "ref": "Romans 11:5",
+    "en": {
+      "text": "So too, at the present time there is a remnant chosen by grace.",
+      "version": "NIV"
+    },
+    "icon": "icons/day19.svg",
+    "zh": {
+      "text": "如今也是這樣，照著揀選的恩典，還有所留的餘數。",
+      "version": "和合本",
+      "ref": "羅馬書 11:5"
+    }
+  },
+  {
+    "day": 20,
+    "ref": "Romans 11:36",
+    "en": {
+      "text": "For from him and through him and for him are all things. To him be the glory forever! Amen.",
+      "version": "NIV"
+    },
+    "icon": "icons/day20.svg",
+    "zh": {
+      "text": "因為萬有都是本於他，倚靠他，歸於他。願榮耀歸給他，直到永遠。阿們！",
+      "version": "和合本",
+      "ref": "羅馬書 11:36"
+    }
+  },
+  {
+    "day": 21,
+    "ref": "Romans 12:1",
+    "en": {
+      "text": "Therefore, I urge you, brothers and sisters, in view of God’s mercy, to offer your bodies as a living sacrifice, holy and pleasing to God—this is your true and proper worship.",
+      "version": "NIV"
+    },
+    "icon": "icons/day21.svg",
+    "zh": {
+      "text": "所以弟兄們，我以神的慈悲勸你們，將身體獻上，當作活祭，是聖潔的，是神所喜悅的；你們如此事奉乃是理所當然的。",
+      "version": "和合本",
+      "ref": "羅馬書 12:1"
+    }
+  },
+  {
+    "day": 22,
+    "ref": "Romans 12:9",
+    "en": {
+      "text": "Love must be sincere. Hate what is evil; cling to what is good.",
+      "version": "NIV"
+    },
+    "icon": "icons/day22.svg",
+    "zh": {
+      "text": "愛人不可虛假；惡要厭惡，善要親近。",
+      "version": "和合本",
+      "ref": "羅馬書 12:9"
+    }
+  },
+  {
+    "day": 23,
+    "ref": "Romans 13:1b",
+    "en": {
+      "text": "There is no authority except that which God has established.",
+      "version": "NIV"
+    },
+    "icon": "icons/day23.svg",
+    "zh": {
+      "text": "因為沒有權柄不是出於神的。",
+      "version": "和合本",
+      "ref": "羅馬書 13:1b"
+    }
+  },
+  {
+    "day": 24,
+    "ref": "Romans 13:12",
+    "en": {
+      "text": "The night is nearly over; the day is almost here. So let us put aside the deeds of darkness and put on the armor of light.",
+      "version": "NIV"
+    },
+    "icon": "icons/day24.svg",
+    "zh": {
+      "text": "黑夜已深，白晝將近。我們就當脫去暗昧的行為，帶上光明的兵器。",
+      "version": "和合本",
+      "ref": "羅馬書 13:12"
+    }
+  }
+]
